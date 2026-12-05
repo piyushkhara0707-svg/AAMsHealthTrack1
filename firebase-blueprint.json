@@ -1,0 +1,74 @@
+
+{
+  "entities": {
+    "AamCentre": {
+      "title": "AamCentre",
+      "description": "Metadata and settings for an AAM Centre",
+      "type": "object",
+      "properties": {
+        "aamCentreId": { "type": "string" },
+        "aamCentreName": { "type": "string" },
+        "phcName": { "type": "string" },
+        "districtName": { "type": "string" },
+        "districtHospitalName": { "type": "string" }
+      },
+      "required": ["aamCentreId", "aamCentreName"]
+    },
+    "UserSession": {
+      "title": "UserSession",
+      "description": "Tracks user login device and status",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "deviceType": { "type": "string", "enum": ["Smartphone", "PC", "Laptop", "iPhone", "Tablet", "Other"] },
+        "userAgent": { "type": "string" },
+        "lastLogin": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["Active", "Inactive"] }
+      }
+    },
+    "Patient": {
+      "title": "Patient",
+      "description": "A patient record for various diseases",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "disease": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Note": {
+      "title": "Note",
+      "description": "A personal or official note",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "auth": {
+    "providers": ["password"]
+  },
+  "firestore": {
+    "/centres/{centreId}": {
+      "schema": { "$ref": "#/backend/entities/AamCentre" },
+      "description": "Centre specific configuration"
+    },
+    "/centres/{centreId}/userSessions/{email}": {
+      "schema": { "$ref": "#/backend/entities/UserSession" },
+      "description": "Real-time user session tracking"
+    },
+    "/centres/{centreId}/patients/{patientId}": {
+      "schema": { "$ref": "#/backend/entities/Patient" },
+      "description": "Collection of patients in a centre"
+    },
+    "/centres/{centreId}/notes/{noteId}": {
+      "schema": { "$ref": "#/backend/entities/Note" },
+      "description": "Collection of notes in a centre"
+    }
+  }
+}
