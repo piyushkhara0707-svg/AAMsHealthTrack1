@@ -226,6 +226,17 @@ function SidebarLinks() {
     );
   };
 
+  const colorPalette = [
+    { box: "bg-emerald-200/90 border-emerald-400 hover:bg-emerald-300", icon: "text-emerald-950 bg-emerald-400", text: "text-emerald-950 font-black" },
+    { box: "bg-cyan-200/90 border-cyan-400 hover:bg-cyan-300", icon: "text-cyan-950 bg-cyan-400", text: "text-cyan-950 font-black" },
+    { box: "bg-amber-200/90 border-amber-400 hover:bg-amber-300", icon: "text-amber-950 bg-amber-400", text: "text-amber-950 font-black" },
+    { box: "bg-rose-200/90 border-rose-400 hover:bg-rose-300", icon: "text-rose-950 bg-rose-400", text: "text-rose-950 font-black" },
+    { box: "bg-violet-200/90 border-violet-400 hover:bg-violet-300", icon: "text-violet-950 bg-violet-400", text: "text-violet-950 font-black" },
+    { box: "bg-teal-200/90 border-teal-400 hover:bg-teal-300", icon: "text-teal-950 bg-teal-400", text: "text-teal-950 font-black" },
+    { box: "bg-orange-200/90 border-orange-400 hover:bg-orange-300", icon: "text-orange-950 bg-orange-400", text: "text-orange-950 font-black" },
+    { box: "bg-indigo-200/90 border-indigo-400 hover:bg-indigo-300", icon: "text-indigo-950 bg-indigo-400", text: "text-indigo-950 font-black" },
+  ];
+
   return (
       <SidebarMenu className="gap-0">
           <NavItem item={{ href: '/', label: 'DASHBOARD', icon: Home }} iconColor="text-sky-700 bg-sky-200" textColor="text-black font-black" boxClass="bg-sky-100/90 border-sky-300 hover:bg-sky-200" />
@@ -238,37 +249,55 @@ function SidebarLinks() {
           </div>
 
           <SidebarGroupLabel className="font-black text-[9px] uppercase tracking-[0.2em] text-rose-600 mb-1 px-3">OFFICIAL SERVICES</SidebarGroupLabel>
-          {services.map(item => <NavItem key={item.href} item={item} iconColor="text-rose-600 bg-rose-100" textColor="text-rose-950 font-black" boxClass="bg-rose-50/70 border-rose-200 hover:bg-rose-100/80" />)}
+          {services.map((item, idx) => {
+            const pal = colorPalette[idx % colorPalette.length];
+            return <NavItem key={item.href} item={item} iconColor={pal.icon} textColor={pal.text} boxClass={pal.box} />;
+          })}
           
           <SidebarSeparator className="my-3 opacity-10" />
 
           <SidebarGroupLabel className="font-black text-[9px] uppercase tracking-[0.2em] text-indigo-600 mb-1 px-3">OPERATIONAL TASKS</SidebarGroupLabel>
-          <NavItem item={{ href: '/upcoming-events', label: 'SCHEDULING HUB', icon: CalendarClock }} iconColor="text-indigo-600 bg-indigo-100" textColor="text-indigo-950 font-black" boxClass="bg-indigo-50/70 border-indigo-200 hover:bg-indigo-100/80" />
+          <NavItem item={{ href: '/upcoming-events', label: 'SCHEDULING HUB', icon: CalendarClock }} iconColor="text-indigo-700 bg-indigo-200" textColor="text-indigo-950 font-black" boxClass="bg-indigo-50/80 border-indigo-300 hover:bg-indigo-100/90" />
           
           <SidebarSeparator className="my-3 opacity-10" />
 
           <SidebarGroupLabel className="font-black text-[9px] uppercase tracking-[0.2em] text-blue-600 mb-1 px-3">DISEASE REGISTERS</SidebarGroupLabel>
-          {registers.map(item => <NavItem key={item.href} item={item} iconColor="text-blue-600 bg-blue-100" textColor="text-blue-950 font-black" boxClass="bg-blue-50/70 border-blue-200 hover:bg-blue-100/80" />)}
+          {registers.map((item, idx) => {
+            const pal = colorPalette[idx % colorPalette.length];
+            return <NavItem key={item.href} item={item} iconColor={pal.icon} textColor={pal.text} boxClass={pal.box} />;
+          })}
           
           <SidebarSeparator className="my-3 opacity-10" />
 
           <SidebarGroupLabel className="font-black text-[9px] uppercase tracking-[0.2em] text-emerald-600 mb-1 px-3">FIELD REPORTS</SidebarGroupLabel>
-          {reports.map(item => <NavItem key={item.href} item={item} iconColor="text-emerald-600 bg-emerald-100" textColor="text-emerald-950 font-black" boxClass="bg-emerald-50/70 border-emerald-200 hover:bg-emerald-100/80" />)}
+          {reports.map((item, idx) => {
+            const pal = colorPalette[(idx + 3) % colorPalette.length];
+            return <NavItem key={item.href} item={item} iconColor={pal.icon} textColor={pal.text} boxClass={pal.box} />;
+          })}
           
           <SidebarSeparator className="my-3 opacity-10" />
           
           <SidebarGroupLabel className="font-black text-[9px] uppercase tracking-[0.2em] text-amber-600 mb-1 px-3">REGIONAL ASSET MGMT</SidebarGroupLabel>
-          {management.map(item => <NavItem key={item.href} item={item} iconColor="text-amber-600 bg-amber-100" textColor="text-amber-950 font-black" boxClass="bg-amber-50/70 border-amber-200 hover:bg-amber-100/80" />)}
+          {management.map((item, idx) => {
+            const pal = colorPalette[(idx + 2) % colorPalette.length];
+            return <NavItem key={item.href} item={item} iconColor={pal.icon} textColor={pal.text} boxClass={pal.box} />;
+          })}
           
           <SidebarSeparator className="my-3 opacity-10" />
 
           <SidebarGroupLabel className="font-black text-[9px] uppercase tracking-[0.2em] text-fuchsia-600 mb-1 px-3">REGISTER TOOLS</SidebarGroupLabel>
-          {tools.map(item => <NavItem key={item.href} item={item} iconColor="text-fuchsia-600 bg-fuchsia-100" textColor="text-fuchsia-950 font-black" boxClass="bg-fuchsia-50/70 border-fuchsia-200 hover:bg-fuchsia-100/80" />)}
+          {tools.map((item, idx) => {
+            const pal = colorPalette[(idx + 4) % colorPalette.length];
+            return <NavItem key={item.href} item={item} iconColor={pal.icon} textColor={pal.text} boxClass={pal.box} />;
+          })}
           
           <SidebarSeparator className="my-3 opacity-10" />
           
           <SidebarGroupLabel className="font-black text-[9px] uppercase tracking-[0.2em] text-slate-600 mb-1 px-3">SYSTEM PARAMETERS</SidebarGroupLabel>
-          {appManagement.map(item => <NavItem key={item.href} item={item} iconColor="text-slate-600 bg-slate-200" textColor="text-slate-950 font-black" boxClass="bg-slate-100 border-slate-300 hover:bg-slate-200/80" />)}
+          {appManagement.map((item, idx) => {
+            const pal = colorPalette[(idx + 1) % colorPalette.length];
+            return <NavItem key={item.href} item={item} iconColor={pal.icon} textColor={pal.text} boxClass={pal.box} />;
+          })}
       </SidebarMenu>
   );
 }
